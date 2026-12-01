@@ -1,21 +1,26 @@
 package com.hisaab.app.core.update
 
 import android.content.Context
-import android.content.pm.PackageManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * Single source of truth for "is there a newer Hisaab?".
  *
- * The automatic check runs at most once a day (see [UpdatePrefs]). The Profile row calls
- * [checkNow] so a user (or the owner testing a release) never has to wait for that window.
- * Any update that is found is published through [info], which the root dialog observes.
+ * The automatic check runs every time the app comes to the foreground, throttled by
+ * [AutoCheckSchedule] so a burst of launches does not hammer the API. The Profile row calls
+ * [checkNow], which ignores both the throttle and any earlier "Later". Any update that is
+ * found is published through [info], which the root dialog observes.
  */
 object UpdateCenter {
 
     private val checker = UpdateChecker()
+
+    /** One check at a time: foreground and the Profile button must never race. */
+    private val mutex = Mutex()
 
     private val _info = MutableStateFlow<UpdateInfo?>(null)
 
@@ -30,27 +35,41 @@ object UpdateCenter {
             ?: FALLBACK_VERSION
     }.getOrDefault(FALLBACK_VERSION)
 
-    /** Silent daily check. Never shows anything when offline or already current. */
+    /**
+     * Silent check, called on every foreground.
+     *
+     * Never shows anything when offline, already current, or snoozed. A failed attempt only
+     * shortens the next wait; it never silences the updater for the rest of the day.
+     */
     suspend fun autoCheck(context: Context) {
-        val prefs = UpdatePrefs(context)
-        val now = System.currentTimeMillis()
-        if (now - prefs.lastCheckAt < UpdatePrefs.CHECK_INTERVAL_MS) return
+        if (mutex.isLocked) return
+        mutex.withLock {
+            val prefs = UpdatePrefs(context)
+            if (!prefs.isDueForAutoCheck()) return
 
-        val outcome = checker.check(installedVersion(context))
-        prefs.lastCheckAt = System.currentTimeMillis()
-        if (outcome is CheckOutcome.Available && !prefs.isSnoozed(outcome.info.version)) {
-            _info.value = outcome.info
+            prefs.lastCheckAt = System.currentTimeMillis()
+            val outcome = checker.check(installedVersion(context))
+            if (outcome !is CheckOutcome.NoNetwork) {
+                prefs.lastSuccessAt = System.currentTimeMillis()
+            }
+            if (outcome is CheckOutcome.Available && !prefs.isSnoozed(outcome.info.version)) {
+                _info.value = outcome.info
+            }
         }
     }
 
     /**
-     * User-initiated check: ignores the daily window and any earlier "Later".
+     * User-initiated check: ignores the throttle and any earlier "Later".
      * Returns the outcome so the caller can explain the result.
      */
-    suspend fun checkNow(context: Context): CheckOutcome {
-        val outcome = checker.check(installedVersion(context))
+    suspend fun checkNow(context: Context): CheckOutcome = mutex.withLock {
         val prefs = UpdatePrefs(context)
-        prefs.lastCheckAt = System.currentTimeMillis()
+        val now = System.currentTimeMillis()
+        prefs.lastCheckAt = now
+        val outcome = checker.check(installedVersion(context))
+        if (outcome !is CheckOutcome.NoNetwork) {
+            prefs.lastSuccessAt = now
+        }
         when (outcome) {
             is CheckOutcome.Available -> {
                 prefs.clearSnooze()
@@ -58,7 +77,7 @@ object UpdateCenter {
             }
             else -> Unit
         }
-        return outcome
+        outcome
     }
 
     /** The user chose "Later": hide this version for three days. */

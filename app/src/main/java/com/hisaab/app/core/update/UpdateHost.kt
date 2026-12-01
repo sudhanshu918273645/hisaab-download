@@ -10,6 +10,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,6 +22,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hisaab.app.R
 import kotlinx.coroutines.launch
@@ -45,6 +49,22 @@ fun UpdateHost(content: @Composable () -> Unit) {
     var percent by remember { mutableStateOf(0) }
     var messageRes by remember { mutableStateOf<Int?>(null) }
 
+    // The check has to run on every foreground, not once per process. A shopkeeper keeps the
+    // app in the background for days; without this, a published release stayed invisible
+    // until he killed the app or found the Profile row. DataStore-free and silent: the
+    // throttle lives in AutoCheckSchedule.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_START) {
+                scope.launch { UpdateCenter.autoCheck(context) }
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    // Covers the very first composition, before the lifecycle observer is attached.
     LaunchedEffect(Unit) {
         UpdateCenter.autoCheck(context)
     }
