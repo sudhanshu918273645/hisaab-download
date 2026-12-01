@@ -109,10 +109,14 @@ if (-not $release) {
         target_commitish = "main"
         draft            = $false
         prerelease       = $false
+        # Without this GitHub keeps the previous release as "latest" and no one updates.
+        make_latest      = "true"
     } | ConvertTo-Json
     $release = Invoke-RestMethod -Method Post "$apiBase/releases" -Headers $headers -Body $body -ContentType "application/json"
     Write-Host "Release banayi: $tag"
 } else {
+    Invoke-RestMethod -Method Patch "$apiBase/releases/$($release.id)" -Headers $headers `
+        -Body (@{ make_latest = "true" } | ConvertTo-Json) -ContentType "application/json" | Out-Null
     Write-Host "Release pehle se hai: $tag - APK replace kar raha hoon"
 }
 
