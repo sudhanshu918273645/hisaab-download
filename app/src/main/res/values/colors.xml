@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Stitch canvas so there is no white flash on launch. -->
+    <color name="window_background">#F8FAFC</color>
+    <!-- Deep emerald behind the adaptive launcher mark. -->
+    <color name="ic_launcher_background">#004D40</color>
+</resources>

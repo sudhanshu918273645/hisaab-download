@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Reports and backups never leave the app sandbox unless the user shares them. -->
+    <files-path
+        name="reports"
+        path="reports/" />
+    <files-path
+        name="backups"
+        path="backups/" />
+    <cache-path
+        name="share_cache"
+        path="share/" />
+    <!-- Downloaded update APK, handed to the system installer. -->
+    <cache-path
+        name="updates"
+        path="update/" />
+    <!-- Bill photos attached to an entry: written by the camera app, opened on demand. -->
+    <files-path
+        name="bills"
+        path="bills/" />
+</paths>

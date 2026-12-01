@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original Hisaab mark: shield + ₹ + amber spark on deep teal. All vector, no third-party art. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- deep teal rounded square -->
+    <path
+        android:fillColor="#004D40"
+        android:pathData="M32,22 H76 A10,10 0 0 1 86,32 V76 A10,10 0 0 1 76,86 H32 A10,10 0 0 1 22,76 V32 A10,10 0 0 1 32,22 Z" />
+
+    <!-- shield outline -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M54,32 C64,36 73,38 76,40 V58 C76,70 66,78 54,82 C42,78 32,70 32,58 V40 C35,38 44,36 54,32 Z" />
+
+    <!-- rupee -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M45,48 H63 M45,54 H63 M63,48 C55,48 51,51 51,56 C51,62 55,65 63,65 M47,60 L64,68 M45,68 H64" />
+
+    <!-- amber spark -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M80,26 L82.5,32 L88,34.5 L82.5,37 L80,43 L77.5,37 L72,34.5 L77.5,32 Z" />
+</vector>

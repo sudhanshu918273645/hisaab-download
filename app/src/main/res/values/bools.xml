@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Flip to true only after res/raw/intro.mp4 (20-24 s) is added.
+      IntroScreen reads this at runtime, so swapping the placeholder for the real clip needs
+      no code change.
+    -->
+    <bool name="intro_video_available">false</bool>
+</resources>

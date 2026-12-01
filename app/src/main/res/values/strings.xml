@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Hisaab</string>
+
+    <!-- Money / balance -->
+    <string name="balance_receive">To receive</string>
+    <string name="balance_pay">To pay</string>
+    <string name="balance_settled">Settled</string>
+    <string name="balance_receive_short">Receive</string>
+    <string name="balance_pay_short">Pay</string>
+
+    <!-- Actions -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_done">Done</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_back">Back</string>
+
+    <!-- Numpad -->
+    <string name="numpad_backspace">Delete last digit</string>
+    <string name="numpad_clear">Clear amount</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_home">Home</string>
+    <string name="tab_parties">Parties</string>
+    <string name="tab_reminders">Reminders</string>
+    <string name="tab_reports">Reports</string>
+
+    <!-- Entry types -->
+    <string name="entry_gave">You gave</string>
+    <string name="entry_got">You got</string>
+    <string name="ledger_got_label">Payment received</string>
+    <string name="ledger_gave_label">Gave credit</string>
+    <string name="maal_liya">Took goods</string>
+    <string name="paise_diye">Paid</string>
+    <string name="voice_action">Voice entry</string>
+    <string name="hero_receive_label">You will receive</string>
+    <string name="hero_pay_label">To pay</string>
+    <string name="hero_net_label">Net</string>
+    <string name="party_last_entry">Last: %1$s</string>
+    <string name="party_days_pending">Pending %1$d days</string>
+    <string name="party_overdue_days">%1$d+ days</string>
+    <string name="running_balance_short">Balance %1$s</string>
+    <string name="numpad_note_placeholder">Add a note (optional)</string>
+    <string name="numpad_date_today">Today</string>
+    <string name="numpad_date_yesterday">Yesterday</string>
+    <string name="numpad_save_label">Save</string>
+    <string name="cd_attach_bill">Attach bill photo</string>
+    <string name="cd_switch_kind">Switch payment direction</string>
+    <string name="cd_quick_amount">Quick amount %1$s</string>
+    <string name="party_results_count">%1$d found</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="action_delete_party">Delete</string>
+    <string name="delete_party_title">Delete this party?</string>
+    <string name="delete_party_body">This party and the whole ledger will be deleted permanently.</string>
+    <string name="phone_invalid">Enter a valid 10-digit mobile number.</string>
+    <string name="party_save_failed">Could not save.</string>
+    <string name="dashboard_greeting">Hello, %1$s</string>
+    <string name="cd_settings">Settings</string>
+    <string name="reminder_send">Send reminder</string>
+    <string name="hisaab_saaf">Settle up</string>
+    <string name="entry_deleted">Entry deleted</string>
+    <string name="cd_call">Call</string>
+    <string name="cd_whatsapp">WhatsApp</string>
+
+    <!-- Empty states -->
+    <string name="empty_customers_title">No customers yet</string>
+    <string name="empty_customers_body">Add your first customer to start a khata.</string>
+    <string name="empty_entries_title">No entries yet</string>
+    <string name="empty_entries_body">Tap You gave or You got to add the first entry.</string>
+    <string name="empty_search_title">Nothing found</string>
+    <string name="empty_search_body">Try a different name or phone number.</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_avatar">Initials of %1$s</string>
+    <string name="cd_amount_receive">%1$s, to receive</string>
+    <string name="cd_amount_pay">%1$s, to pay</string>
+    <string name="cd_amount_settled">%1$s, settled</string>
+    <string name="cd_running_balance">running balance %1$s</string>
+
+    <!-- First launch (Step 5) -->
+    <string name="intro_tagline">Every ledger, simple. Offline and on your phone.</string>
+    <string name="action_skip">Skip</string>
+    <string name="splash_tagline">Every ledger, simple.</string>
+    <string name="get_started_title">Your ledger, in your hands.</string>
+    <string name="get_started_body">No pen, no paper. Just keep your customers\' ledger — offline, always.</string>
+    <string name="action_get_started">Get started</string>
+    <string name="action_restore_backup">Already have an account? Restore backup</string>
+    <string name="action_continue">Continue</string>
+    <string name="intro_replay">Watch intro again</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_language_title">Which language?</string>
+    <string name="onboarding_language_body">Use Hisaab in your language.</string>
+    <string name="language_hindi">Hindi</string>
+    <string name="language_english">English</string>
+    <string name="onboarding_shop_title">Shop name?</string>
+    <string name="onboarding_shop_body">This only appears in your own ledger.</string>
+    <string name="field_shop_name">Shop name</string>
+    <string name="field_owner_name">Owner name</string>
+    <string name="field_phone">Phone (optional)</string>
+    <string name="onboarding_pin_title">Set a PIN</string>
+    <string name="onboarding_pin_body">Use a 6-digit PIN. You\'ll need it to open the app.</string>
+    <string name="field_pin">Enter PIN</string>
+    <string name="field_pin_confirm">Re-enter PIN</string>
+    <string name="pin_mismatch">PINs don\'t match. Try again.</string>
+    <string name="pin_invalid">PIN must be 6 digits.</string>
+    <string name="biometric_opt_in">Unlock with fingerprint?</string>
+    <string name="biometric_opt_in_body">Your PIN stays as a backup.</string>
+    <string name="action_set_pin">Set PIN</string>
+    <string name="action_use_pin">Use PIN</string>
+    <string name="lock_title">Hisaab is locked</string>
+    <string name="lock_body">Enter your PIN.</string>
+    <string name="action_unlock">Unlock</string>
+    <string name="lock_error">Wrong PIN. Try again.</string>
+    <string name="lock_locked">Too many wrong PINs. Try again in %1$d seconds.</string>
+
+    <!-- Parties (Step 6a) -->
+    <string name="parties_title">Customers &amp; Suppliers</string>
+    <string name="tab_customers">Customers</string>
+    <string name="tab_suppliers">Suppliers</string>
+    <string name="search_parties">Search by name or phone</string>
+    <string name="sort_most_due">Most due</string>
+    <string name="sort_latest">Newest first</string>
+    <string name="sort_name">By name</string>
+    <string name="add_customer">New customer</string>
+    <string name="add_supplier">New supplier</string>
+    <string name="add_party_title">New entry</string>
+    <string name="edit_party_title">Edit entry</string>
+    <string name="field_name">Name</string>
+    <string name="field_note">Note (optional)</string>
+    <string name="duplicate_phone_warning">An entry with this phone number already exists. Save anyway?</string>
+    <string name="party_deleted">Party deleted</string>
+    <string name="party_saved">Entry saved</string>
+
+    <!-- Slice 6 — first run and lock -->
+    <string name="intro_speaker_on">Sound on</string>
+    <string name="intro_speaker_off">Sound off</string>
+    <string name="action_restore_backup_short">Restore from backup</string>
+    <string name="offline_note">Stays only on your phone</string>
+    <string name="pin_warning">If you forget your PIN, your data cannot be recovered</string>
+    <string name="language_hindi_native">हिन्दी</string>
+    <string name="bhasha_sample_hi">आज का हिसाब</string>
+    <string name="bhasha_sample_en">Today\'s ledger</string>
+    <string name="lock_forgot_pin">Forgot PIN?</string>
+    <string name="pin_wrong">Wrong PIN. %1$d attempts left.</string>
+    <string name="pin_locked">Try again in %1$d seconds</string>
+    <string name="cd_fingerprint_unlock">Unlock with fingerprint</string>
+
+    <!-- Stitch UI copy -->
+    <string name="dashboard_search_placeholder">Search by name or phone</string>
+    <string name="dashboard_active_count">%1$d active</string>
+    <string name="dashboard_see_all">See all</string>
+    <string name="cd_search">Search</string>
+    <string name="cd_qr_code">QR scan</string>
+    <string name="cd_coming_later">%1$s (coming later)</string>
+    <string name="quick_upi">Request UPI</string>
+    <string name="quick_wa">Remind WA</string>
+    <string name="quick_sms">Bulk SMS</string>
+    <string name="quick_qr">QR Scan</string>
+    <string name="wa_reminder_chip">WhatsApp Reminder</string>
+    <string name="cd_verified">Verified</string>
+    <string name="cd_qr_soon">QR scan (coming later)</string>
+    <string name="cd_settings_soon">Settings (coming later)</string>
+    <string name="totals_title">Total receivables</string>
+    <string name="totals_milne">to receive</string>
+    <string name="totals_updated">Updated just now</string>
+    <string name="collect_now">Collect Now</string>
+    <string name="share_hisaab">Share Hisaab</string>
+    <string name="cd_collect_soon">Collect Now (coming later)</string>
+    <string name="cd_share_soon">Share Hisaab (coming later)</string>
+    <string name="cd_voice_soon">Voice entry (coming later)</string>
+    <string name="segment_customers">(Customers)</string>
+    <string name="segment_suppliers">(Suppliers)</string>
+    <string name="party_added_on">Add kiya %1$s</string>
+    <string name="party_will_receive">You will receive</string>
+    <string name="party_will_pay">You will pay</string>
+    <string name="due_late">%1$d days late (Overdue)</string>
+    <string name="time_just_now">just now</string>
+    <string name="time_minutes_ago">%1$d min ago</string>
+    <string name="time_hours_ago">%1$d h ago</string>
+    <string name="time_days_ago">%1$d d ago</string>
+    <string name="time_weeks_ago">%1$d w ago</string>
+    <string name="ledger_title">Party Ledger Detail</string>
+    <string name="ledger_entry_count">%1$d entries</string>
+    <string name="ledger_history_title">Entry history</string>
+    <string name="ledger_settle">Settle up</string>
+    <string name="ledger_reminder">WhatsApp Reminder</string>
+    <string name="offline_pill">Only on your phone • Offline</string>
+    <string name="lock_title_stitch">Hisaab is locked</string>
+    <string name="lock_helper">Enter your 6-digit security PIN</string>
+    <string name="action_unlock_biometric">Unlock with biometrics</string>
+    <string name="lock_forgot_pin_cta">Forgot PIN?</string>
+    <string name="lock_footer_note">Only on your phone • Never share your PIN</string>
+    <string name="touch_id">Touch ID</string>
+    <string name="tab_profile">Profile</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_change_pin">Change PIN</string>
+    <string name="settings_backup">Backup</string>
+    <string name="settings_about">About</string>
+    <string name="settings_value_system">System</string>
+
+    <!-- Stitch ledger + entry port -->
+    <string name="ledger_filter_all_dates">All Dates</string>
+    <string name="ledger_statement">Statement</string>
+    <string name="ledger_search_placeholder">Note ya amount khojein</string>
+    <string name="ledger_no_match_title">Kuch nahi mila</string>
+    <string name="ledger_no_match_body">Is date ya search se koi entry nahi mili. Filter hata kar dobara dekhein.</string>
+    <string name="ledger_statement_net">Net: %1$s</string>
+    <string name="ledger_auto_calculated">Auto-calculated</string>
+    <string name="ledger_gave_subtitle">Gave credit / Udhaar</string>
+    <string name="ledger_got_subtitle">Payment received / Jama</string>
+    <string name="entry_udhaar_gave_pill">Udhaar Diya (Gave)</string>
+    <string name="numpad_credit_amount_label">Credit amount</string>
+    <string name="numpad_save_credit">Save credit entry</string>
+    <string name="numpad_bill">Bill</string>
+    <string name="numpad_mode_cash">Cash</string>
+    <string name="numpad_mode_upi">Online UPI</string>
+    <string name="numpad_mode_bank">Bank Transfer</string>
+    <string name="numpad_mode_cheque">Cheque</string>
+    <string name="bill_attached">Bill lagi</string>
+    <string name="bill_photo">Bill photo</string>
+    <string name="action_open_bill">Bill kholein</string>
+    <string name="bill_no_camera">Camera app nahi mila</string>
+    <string name="bill_preview_title">Bill</string>
+    <string name="bill_missing">Bill photo nahi mili</string>
+    <string name="action_close">Band karein</string>
+    <string name="action_remove_bill">Bill hatao</string>
+    <string name="numpad_note_full_payment">Full payment</string>
+    <string name="numpad_note_partial_advance">Partial advance</string>
+    <string name="numpad_note_cash_counter">Cash counter</string>
+    <string name="numpad_tag_groceries">Groceries</string>
+    <string name="numpad_tag_bill">Bill no.</string>
+    <string name="numpad_tag_advance_goods">Advance goods</string>
+    <string name="entry_got_pill_short">Paisa mila</string>
+    <string name="entry_full_amount">Poora ₹%1$s</string>
+    <string name="ledger_entry_count_one">1 entry</string>
+    <string name="ledger_remind_short">Remind</string>
+
+    <!-- Reports -->
+    <string name="reports_net_balance">Net balance · to receive</string>
+    <string name="reports_pending_collection">Pending collection</string>
+    <string name="reports_gave_chip">Udhaar</string>
+    <string name="reports_got_chip">Jama</string>
+    <string name="reports_range_this_month">This month</string>
+    <string name="reports_range_last_month">Last month</string>
+    <string name="reports_range_this_year">This year</string>
+    <string name="reports_range_custom">Custom</string>
+    <string name="reports_total_gave">You gave</string>
+    <string name="reports_total_got">You received</string>
+    <string name="reports_entries_count">%1$d entries</string>
+    <string name="reports_receipts_count">%1$d payments</string>
+    <string name="reports_recovery">%1$d%% recovered this period</string>
+    <string name="reports_download_pdf">Download PDF</string>
+    <string name="reports_instant">Instant reports</string>
+    <string name="reports_instant_caption">Only on your phone · Offline</string>
+    <string name="reports_pdf_card">PDF statement</string>
+    <string name="reports_pdf_body">For your own records</string>
+    <string name="reports_csv_card">Excel / CSV</string>
+    <string name="reports_csv_body">Open in a spreadsheet</string>
+    <string name="reports_export_soon">Coming later</string>
+    <string name="reports_top_due">Biggest pending amounts</string>
+    <string name="reports_view_all">View all</string>
+    <string name="reports_view">View</string>
+    <string name="reports_chart_title">Last 6 months</string>
+    <string name="reports_empty">No entries in this period yet</string>
+    <string name="reports_footer">Calculated from your entries on this phone</string>
+    <string name="reports_full_statement">Create full statement PDF</string>
+    <string name="reports_party_statement">Create a statement</string>
+    <string name="reports_csv_export">Download CSV</string>
+    <string name="reports_generating">Generating…</string>
+    <string name="reports_pick_party">Whose statement do you need?</string>
+
+    <!-- Reminders -->
+    <string name="empty_reminders_title">Nothing to collect</string>
+    <string name="empty_reminders_body">When someone owes you money, you can remind them from here.</string>
+    <string name="reminders_seg_all">All to collect</string>
+    <string name="reminders_seg_overdue">Overdue</string>
+    <string name="reminders_seg_today">Today</string>
+    <string name="reminders_seg_upcoming">Upcoming</string>
+    <string name="reminders_seg_count">%1$s · %2$d</string>
+    <string name="reminders_segment_empty">Nothing here right now</string>
+    <string name="reminders_summary_label">Total to collect</string>
+    <string name="reminders_summary_parties">%1$d parties</string>
+    <string name="reminders_send_all">Send all</string>
+    <string name="reminders_status_overdue">%1$d days overdue</string>
+    <string name="reminders_status_today">Due today</string>
+    <string name="reminders_status_tomorrow">Due tomorrow</string>
+    <string name="reminders_status_due_on">Due %1$s</string>
+    <string name="reminders_status_no_date">No date set</string>
+    <string name="reminder_handoff_opened">Opened for your review — send it in that app.</string>
+    <string name="reminder_handoff_failed">Couldn\'t open WhatsApp or SMS. Check the number and try again.</string>
+    <string name="action_save_changes">Save changes</string>
+
+    <!-- Functional reminders (Step 7) -->
+    <string name="reminders_tab_overdue">Overdue</string>
+    <string name="reminders_tab_today">Due today</string>
+    <string name="reminders_tab_upcoming">Upcoming</string>
+    <string name="reminders_tab_done">Done</string>
+    <string name="reminders_week_total">₹%1$s due this week</string>
+    <string name="reminder_send_whatsapp">WhatsApp</string>
+    <string name="reminder_send_sms">SMS</string>
+    <string name="reminder_trust_line">This opens in WhatsApp/SMS — you send it yourself.</string>
+    <string name="reminder_set_due_date">Set a due date</string>
+    <string name="reminder_remove_due_date">Remove reminder</string>
+    <string name="reminder_channel_name">Payment reminders</string>
+    <string name="reminder_channel_desc">Reminders on the due date you set</string>
+    <string name="reminder_notif_title">Remind %1$s</string>
+    <string name="reminder_notif_body">₹%1$s is pending</string>
+    <string name="reminder_settled_title">All settled</string>
+    <string name="reminder_already_sent">Reminder marked done</string>
+    <string name="reminder_message_label">Message</string>
+    <string name="reminder_mark_done">Mark as done</string>
+    <string name="reminder_due_date">Due: %1$s</string>
+    <string name="reminder_no_phone">No phone number saved</string>
+
+    <!-- Voice entry: reviewed by the user before anything is saved -->
+    <string name="voice_title">Voice entry</string>
+    <string name="voice_prompt">Bolo: naam aur kitna paisa diya/liya</string>
+    <string name="voice_not_understood">Amount samajh nahi aaya. Dobara bolo ya number type karein.</string>
+    <string name="voice_no_app">Is phone par voice input available nahi hai. Number type karke entry daalein.</string>
+    <string name="voice_heard">Suna: %1$s</string>
+    <string name="voice_amount_label">Amount (₹)</string>
+    <string name="voice_got">Liya / Jama</string>
+    <string name="voice_gave">Diya / Udhaar</string>
+    <string name="voice_pick_party">Kis grahak ka hisaab hai?</string>
+    <string name="voice_party_name_label">Party ka naam</string>
+    <string name="voice_matched_party">Purana khata: %1$s</string>
+    <string name="voice_new_party_hint">Naya khata ban jayega</string>
+    <string name="cd_nothing_to_collect">Is party se lena kuch nahi hai</string>
+    <string name="profile_edit_soon">Edit · abhi nahin</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_edit_profile">Edit profile</string>
+    <string name="settings_pin_current">Current PIN</string>
+    <string name="settings_pin_new">New PIN (6 digits)</string>
+    <string name="settings_pin_confirm">Confirm new PIN</string>
+    <string name="settings_pin_mismatch">PINs do not match, or current PIN is wrong.</string>
+    <string name="settings_pin_changed">PIN changed</string>
+    <string name="settings_pin_wrong">Current PIN is wrong</string>
+    <string name="about_app_name">Hisaab — offline udhaar khata</string>
+    <string name="about_offline">Your ledger stays on this phone. No cloud sync.</string>
+    <string name="about_ads">The app is free and shows ads; you pay nothing.</string>
+
+    <string name="reminder_template_title">Reminder message</string>
+    <string name="reminder_template_reset">Restore default</string>
+
+    <!-- Functional backup (Step 9) -->
+    <string name="backup_take">Take a backup</string>
+    <string name="backup_restore">Restore from backup</string>
+    <string name="backup_last_taken">Last backup: %1$s</string>
+    <string name="backup_never">No backup taken yet</string>
+    <string name="backup_stale_warning">No backup in over 7 days</string>
+    <string name="backup_pin_prompt">Enter the PIN used for this backup</string>
+    <string name="backup_wrong_pin">Wrong PIN for this backup</string>
+    <string name="backup_counts">%1$d customers, %2$d entries found</string>
+    <string name="backup_merge">Merge</string>
+    <string name="backup_replace">Replace</string>
+    <string name="backup_replace_warning">This will delete your current data</string>
+    <string name="backup_trust_line">This backup is PIN-locked and stays only on your phone until you share it</string>
+    <string name="backup_auto_toggle">Auto-backup</string>
+    <string name="backup_auto_caption">Every night at 2 AM, kept on your phone (7 days)</string>
+    <string name="backup_not_a_file">This doesn\'t look like a Hisaab backup file</string>
+    <string name="backup_newer_schema">This backup was made with a newer app version, please update first</string>
+    <string name="backup_today">Today</string>
+    <string name="backup_days_ago">%1$d days ago</string>
+    <string name="backup_saved">Backup saved on your phone</string>
+    <string name="backup_restored">Restore complete</string>
+    <string name="backup_choose_file">Choose a backup file</string>
+    <string name="reports_shared">Opened in share sheet</string>
+    <string name="reports_export_failed">Could not create the file</string>
+    <string name="reports_no_app">No app available to share this file</string>
+
+    <!-- In-app update -->
+    <string name="update_title">New version available</string>
+    <string name="update_version_line">v%1$s · %2$s</string>
+    <string name="update_data_safe">Your khata stays safe after the update.</string>
+    <string name="update_now">Update</string>
+    <string name="update_later">Later</string>
+    <string name="update_downloading">Downloading… %1$d%%</string>
+    <string name="update_download_failed">Download failed. Check your internet and try again.</string>
+    <string name="update_install_blocked">Allow “Install unknown apps” for Hisaab, then try again.</string>
+    <string name="update_size_mb">%1$s MB</string>
+    <string name="update_size_kb">%1$s KB</string>
+
+</resources>

@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">हिसाब</string>
+
+    <!-- पैसा / बाकी -->
+    <string name="balance_receive">लेना है</string>
+    <string name="balance_pay">देना है</string>
+    <string name="balance_settled">हिसाब बराबर</string>
+    <string name="balance_receive_short">लेना</string>
+    <string name="balance_pay_short">देना</string>
+
+    <!-- क्रियाएँ -->
+    <string name="action_save">सेव करें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_undo">वापस लाएँ</string>
+    <string name="action_done">हो गया</string>
+    <string name="action_delete">हटाएँ</string>
+    <string name="action_edit">बदलें</string>
+    <string name="action_retry">फिर कोशिश करें</string>
+    <string name="action_back">वापस</string>
+
+    <!-- नंबर पैड -->
+    <string name="numpad_backspace">आख़िरी अंक मिटाएँ</string>
+    <string name="numpad_clear">रकम साफ़ करें</string>
+
+    <!-- नीचे का नेविगेशन -->
+    <string name="tab_home">होम</string>
+    <string name="tab_parties">ग्राहक</string>
+    <string name="tab_reminders">याद दिलाएँ</string>
+    <string name="tab_reports">रिपोर्ट</string>
+
+    <!-- एंट्री के प्रकार -->
+    <string name="entry_gave">उधार दिया</string>
+    <string name="entry_got">पैसा मिला</string>
+    <string name="ledger_got_label">पैसा मिला</string>
+    <string name="ledger_gave_label">उधार दिया</string>
+    <string name="maal_liya">माल लिया</string>
+    <string name="paise_diye">पैसे दिए</string>
+    <string name="voice_action">आवाज़ से एंट्री</string>
+    <string name="hero_receive_label">आपको लेना है</string>
+    <string name="hero_pay_label">देना है</string>
+    <string name="hero_net_label">कुल</string>
+    <string name="party_last_entry">आखिरी: %1$s</string>
+    <string name="party_days_pending">%1$d दिन से बाकी</string>
+    <string name="party_overdue_days">%1$d+ दिन</string>
+    <string name="running_balance_short">बाकी %1$s</string>
+    <string name="numpad_note_placeholder">नोट लिखो (ज़रूरी नहीं)</string>
+    <string name="numpad_date_today">आज</string>
+    <string name="numpad_date_yesterday">कल</string>
+    <string name="numpad_save_label">सेव करो</string>
+    <string name="cd_attach_bill">बिल की फ़ोटो जोड़ो</string>
+    <string name="cd_switch_kind">पैसा देना/लेना बदलो</string>
+    <string name="cd_quick_amount">जल्दी राशि %1$s</string>
+    <string name="party_results_count">%1$d मिले</string>
+    <string name="cd_clear_search">खोज साफ़ करो</string>
+    <string name="action_delete_party">डिलीट करो</string>
+    <string name="delete_party_title">ये पदा डिलीट करो?</string>
+    <string name="delete_party_body">ये पदा और उसका पूरा हिसाब हमेशा के लिए हट जाएगा।</string>
+    <string name="phone_invalid">मोबाइल नंबर 10 अंकों का होना चाहिए।</string>
+    <string name="party_save_failed">सेव नहीं हो सका।</string>
+    <string name="dashboard_greeting">नमस्ते, %1$s जी</string>
+    <string name="cd_settings">सेटिंग्स</string>
+    <string name="reminder_send">रिमाइंडर भेजो</string>
+    <string name="hisaab_saaf">हिसाब साफ़</string>
+    <string name="entry_deleted">एंट्री हटा दी गई</string>
+    <string name="cd_call">कॉल</string>
+    <string name="cd_whatsapp">व्हाट्सऐप</string>
+
+    <!-- खाली स्क्रीन -->
+    <string name="empty_customers_title">अभी कोई ग्राहक नहीं</string>
+    <string name="empty_customers_body">पहला ग्राहक जोड़ें और खाता शुरू करें।</string>
+    <string name="empty_entries_title">अभी कोई एंट्री नहीं</string>
+    <string name="empty_entries_body">उधार दिया या पैसा मिला दबाकर पहली एंट्री जोड़ें।</string>
+    <string name="empty_search_title">कुछ नहीं मिला</string>
+    <string name="empty_search_body">दूसरा नाम या फ़ोन नंबर आज़माएँ।</string>
+
+    <!-- स्क्रीन रीडर विवरण -->
+    <string name="cd_avatar">%1$s के शुरुआती अक्षर</string>
+    <string name="cd_amount_receive">%1$s, लेना है</string>
+    <string name="cd_amount_pay">%1$s, देना है</string>
+    <string name="cd_amount_settled">%1$s, हिसाब बराबर</string>
+    <string name="cd_running_balance">चालू बाकी %1$s</string>
+
+    <!-- पहला लॉन्च (स्टेप 5) -->
+    <string name="intro_tagline">हर हिसाब आसान। ऑफ़लाइन, आपके फ़ोन में।</string>
+    <string name="action_skip">छोड़ दें</string>
+    <string name="splash_tagline">हर हिसाब, आसान।</string>
+    <string name="get_started_title">अपना हिसाब, अपने हाथ में।</string>
+    <string name="get_started_body">ना पेन, ना कागज़। बस अपने ग्राहकों का खाता रखें — ऑफ़लाइन, हमेशा।</string>
+    <string name="action_get_started">शुरू करें</string>
+    <string name="action_restore_backup">पहले से खाता है? बैकअप रिस्टोर करें</string>
+    <string name="action_continue">आगे बढ़ें</string>
+    <string name="intro_replay">इंट्रो दोबारा देखें</string>
+
+    <!-- ऑनबोर्डिंग -->
+    <string name="onboarding_language_title">कौन-सी भाषा?</string>
+    <string name="onboarding_language_body">हिसाब अपनी भाषा में करें।</string>
+    <string name="language_hindi">हिन्दी</string>
+    <string name="language_english">English</string>
+    <string name="onboarding_shop_title">दुकान का नाम?</string>
+    <string name="onboarding_shop_body">ये सिर्फ़ आपके हिसाब में दिखेगा।</string>
+    <string name="field_shop_name">दुकान का नाम</string>
+    <string name="field_owner_name">मालिक का नाम</string>
+    <string name="field_phone">फ़ोन (वैकल्पिक)</string>
+    <string name="onboarding_pin_title">PIN सेट करें</string>
+    <string name="onboarding_pin_body">6 अंकों का PIN। ऐप खोलने के लिए चाहिए।</string>
+    <string name="field_pin">PIN लिखें</string>
+    <string name="field_pin_confirm">PIN दोबारा लिखें</string>
+    <string name="pin_mismatch">PIN मैच नहीं हुआ। दोबारा कोशिश करें।</string>
+    <string name="pin_invalid">PIN 6 अंकों का होना चाहिए।</string>
+    <string name="biometric_opt_in">फ़िंगरप्रिंट से खोलें?</string>
+    <string name="biometric_opt_in_body">PIN हमेशा बैकअप रहेगा।</string>
+    <string name="action_set_pin">PIN सेट करें</string>
+    <string name="action_use_pin">PIN से खोलें</string>
+    <string name="lock_title">हिसाब लॉक है</string>
+    <string name="lock_body">अपना PIN लिखें।</string>
+    <string name="action_unlock">अनलॉक करें</string>
+    <string name="lock_error">PIN गलत है। दोबारा कोशिश करें।</string>
+    <string name="lock_locked">बहुत बार गलत PIN। %1$d सेकंड बाद कोशिश करें।</string>
+
+    <!-- पार्टियाँ (स्टेप 6a) -->
+    <string name="parties_title">ग्राहक और सप्लायर</string>
+    <string name="tab_customers">ग्राहक</string>
+    <string name="tab_suppliers">सप्लायर</string>
+    <string name="search_parties">नाम या फ़ोन से खोजें</string>
+    <string name="sort_most_due">सबसे ज़्यादा बाकी</string>
+    <string name="sort_latest">नए पहले</string>
+    <string name="sort_name">नाम के हिसाब</string>
+    <string name="add_customer">नया ग्राहक</string>
+    <string name="add_supplier">नया सप्लायर</string>
+    <string name="add_party_title">नया पक्ष</string>
+    <string name="edit_party_title">पक्ष बदलें</string>
+    <string name="field_name">नाम</string>
+    <string name="field_note">नोट (वैकल्पिक)</string>
+    <string name="duplicate_phone_warning">इस फ़ोन से एक पक्ष पहले से है। फिर भी सेव करें?</string>
+    <string name="party_deleted">पक्ष हटा दिया</string>
+    <string name="party_saved">पक्ष सेव हो गया</string>
+
+    <!-- स्लाइस 6 — पहली बार और लॉक -->
+    <string name="intro_speaker_on">आवाज़ चालू</string>
+    <string name="intro_speaker_off">आवाज़ बंद</string>
+    <string name="action_restore_backup_short">बैकअप से वापस लाओ</string>
+    <string name="offline_note">ये सिर्फ़ आपके फ़ोन में रहता है</string>
+    <string name="pin_warning">PIN भूल गए तो डेटा वापस नहीं आएगा</string>
+    <string name="language_hindi_native">हिन्दी</string>
+    <string name="bhasha_sample_hi">आज का हिसाब</string>
+    <string name="bhasha_sample_en">Today\'s ledger</string>
+    <string name="lock_forgot_pin">PIN भूल गए?</string>
+    <string name="pin_wrong">गलत PIN। %1$d मौके बचे</string>
+    <string name="pin_locked">%1$d सेकंड बाद कोशिश करो</string>
+    <string name="cd_fingerprint_unlock">फ़िंगरप्रिंट से खोलें</string>
+
+    <!-- Stitch UI कॉपी -->
+    <string name="dashboard_search_placeholder">नाम या फ़ोन नंबर खोजो</string>
+    <string name="dashboard_active_count">%1$d सक्रिय</string>
+    <string name="dashboard_see_all">सभी देखें</string>
+    <string name="cd_search">खोजें</string>
+    <string name="cd_qr_code">QR स्कैन</string>
+    <string name="cd_coming_later">%1$s (जल्द)</string>
+    <string name="quick_upi">UPI मांगें</string>
+    <string name="quick_wa">WA रिमाइंडर</string>
+    <string name="quick_sms">बल्क SMS</string>
+    <string name="quick_qr">QR स्कैन</string>
+    <string name="wa_reminder_chip">व्हाट्सऐप रिमाइंडर</string>
+    <string name="cd_verified">सत्यापित</string>
+    <string name="cd_qr_soon">QR स्कैन (जल्द)</string>
+    <string name="cd_settings_soon">सेटिंग्स (जल्द)</string>
+    <string name="totals_title">कुल बाकी (कुल लेना)</string>
+    <string name="totals_milne">मिलने हैं</string>
+    <string name="totals_updated">अभी अपडेट</string>
+    <string name="collect_now">अभी वसूल</string>
+    <string name="share_hisaab">हिसाब शेयर</string>
+    <string name="cd_collect_soon">अभी वसूल (जल्द)</string>
+    <string name="cd_share_soon">हिसाब शेयर (जल्द)</string>
+    <string name="cd_voice_soon">आवाज़ से एंट्री (जल्द)</string>
+    <string name="segment_customers">(ग्राहक)</string>
+    <string name="segment_suppliers">(सप्लायर)</string>
+    <string name="party_added_on">जोड़ा %1$s</string>
+    <string name="party_will_receive">आपको मिलेंगे</string>
+    <string name="party_will_pay">आपको देने हैं</string>
+    <string name="due_late">%1$d दिन लेट (ओवरड्यू)</string>
+    <string name="time_just_now">अभी</string>
+    <string name="time_minutes_ago">%1$d मिनट पहले</string>
+    <string name="time_hours_ago">%1$d घंटे पहले</string>
+    <string name="time_days_ago">%1$d दिन पहले</string>
+    <string name="time_weeks_ago">%1$d सप्ताह पहले</string>
+    <string name="ledger_title">पार्टी खाता विवरण</string>
+    <string name="ledger_entry_count">%1$d एंट्री</string>
+    <string name="ledger_history_title">लेन-देन इतिहास (एंट्री)</string>
+    <string name="ledger_settle">हिसाब चुक्ता</string>
+    <string name="ledger_reminder">व्हाट्सऐप रिमाइंडर</string>
+    <string name="offline_pill">सिर्फ़ आपके फ़ोन में • ऑफ़लाइन</string>
+    <string name="lock_title_stitch">हिसाब लॉक है</string>
+    <string name="lock_helper">अपना 6 अंकों का PIN दर्ज करें</string>
+    <string name="action_unlock_biometric">अनलॉक करें (बायोमेट्रिक)</string>
+    <string name="lock_forgot_pin_cta">PIN भूल गए?</string>
+    <string name="lock_footer_note">सिर्फ़ आपके फ़ोन में • PIN शेयर न करें</string>
+    <string name="touch_id">टच आईडी</string>
+    <string name="tab_profile">प्रोफ़ाइल</string>
+    <string name="settings_language">भाषा</string>
+    <string name="settings_theme">थीम</string>
+    <string name="settings_change_pin">PIN बदलें</string>
+    <string name="settings_backup">बैकअप</string>
+    <string name="settings_about">ऐप के बारे में</string>
+    <string name="settings_value_system">सिस्टम</string>
+
+    <!-- Stitch ledger + entry port -->
+    <string name="ledger_filter_all_dates">सभी तारीखें</string>
+    <string name="ledger_statement">स्टेटमेंट</string>
+    <string name="ledger_search_placeholder">नोट या रकम खोजें</string>
+    <string name="ledger_no_match_title">कुछ नहीं मिला</string>
+    <string name="ledger_no_match_body">इस तारीख या खोज से कोई एंट्री नहीं मिली। फ़िल्टर हटाकर दोबारा देखें।</string>
+    <string name="ledger_statement_net">कुल: %1$s</string>
+    <string name="ledger_auto_calculated">स्वतः गणना</string>
+    <string name="ledger_gave_subtitle">क्रेडिट दिया / उधार</string>
+    <string name="ledger_got_subtitle">भुगतान मिला / जमा</string>
+    <string name="entry_udhaar_gave_pill">उधार दिया (Gave)</string>
+    <string name="numpad_credit_amount_label">क्रेडिट राशि</string>
+    <string name="numpad_save_credit">क्रेडिट एंट्री सेव करें</string>
+    <string name="numpad_bill">बिल</string>
+    <string name="numpad_mode_cash">नकद</string>
+    <string name="numpad_mode_upi">ऑनलाइन UPI</string>
+    <string name="numpad_mode_bank">बैंक ट्रांसफर</string>
+    <string name="numpad_mode_cheque">चेक</string>
+    <string name="bill_attached">बिल लगी</string>
+    <string name="bill_photo">बิล फ़ोटो</string>
+    <string name="action_open_bill">बिल खोलें</string>
+    <string name="bill_no_camera">कैमरा ऐप नहीं मिला</string>
+    <string name="bill_preview_title">बिल</string>
+    <string name="bill_missing">बिल फ़ोटो नहीं मिली</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_remove_bill">बिल हटाएं</string>
+    <string name="numpad_note_full_payment">पूरा भुगतान</string>
+    <string name="numpad_note_partial_advance">आंशिक अग्रिम</string>
+    <string name="numpad_note_cash_counter">कैश काउंटर</string>
+    <string name="numpad_tag_groceries">किराना</string>
+    <string name="numpad_tag_bill">बिल नं.</string>
+    <string name="numpad_tag_advance_goods">अग्रिम माल</string>
+    <string name="entry_got_pill_short">पैसा मिला</string>
+    <string name="entry_full_amount">पूरा ₹%1$s</string>
+    <string name="ledger_entry_count_one">1 प्रविष्टि</string>
+    <string name="ledger_remind_short">याद दिलाएं</string>
+
+    <!-- Reports -->
+    <string name="reports_net_balance">कुल बाकी · लेना है</string>
+    <string name="reports_pending_collection">बकाया वसूली</string>
+    <string name="reports_gave_chip">उधार</string>
+    <string name="reports_got_chip">जमा</string>
+    <string name="reports_range_this_month">इस महीने</string>
+    <string name="reports_range_last_month">पिछले महीने</string>
+    <string name="reports_range_this_year">इस साल</string>
+    <string name="reports_range_custom">कस्टम</string>
+    <string name="reports_total_gave">आपने दिया</string>
+    <string name="reports_total_got">आपको मिला</string>
+    <string name="reports_entries_count">%1$d प्रविष्टियां</string>
+    <string name="reports_receipts_count">%1$d भुगतान</string>
+    <string name="reports_recovery">इस दौर में %1$d%% वसूल हुआ</string>
+    <string name="reports_download_pdf">PDF डाउनलोड करें</string>
+    <string name="reports_instant">तुरंत रिपोर्ट</string>
+    <string name="reports_instant_caption">सिर्फ़ आपके फ़ोन में · ऑफ़लाइन</string>
+    <string name="reports_pdf_card">PDF स्टेटमेंट</string>
+    <string name="reports_pdf_body">आपके अपने रिकॉर्ड के लिए</string>
+    <string name="reports_csv_card">Excel / CSV</string>
+    <string name="reports_csv_body">स्प्रेडशीट में खोलें</string>
+    <string name="reports_export_soon">जल्द आ रहा है</string>
+    <string name="reports_top_due">सबसे बड़ी बकाया</string>
+    <string name="reports_view_all">सभी देखें</string>
+    <string name="reports_view">देखें</string>
+    <string name="reports_chart_title">पिछले 6 महीने</string>
+    <string name="reports_empty">इस दौर में कोई प्रविष्टि नहीं</string>
+    <string name="reports_footer">आपके फ़ोन की प्रविष्टियों से निकाला गया</string>
+    <string name="reports_full_statement">पूरा स्टेटमेंट PDF बनाएं</string>
+    <string name="reports_party_statement">स्टेटमेंट बनाएं</string>
+    <string name="reports_csv_export">CSV डाउनलोड करें</string>
+    <string name="reports_generating">बन रहा है…</string>
+    <string name="reports_pick_party">किसका स्टेटमेंट चाहिए?</string>
+
+    <!-- Reminders -->
+    <string name="empty_reminders_title">लेना कुछ नहीं</string>
+    <string name="empty_reminders_body">जब कोई आपका पैसा दे बाकी हो, तो आप उसे यहाँ से याद कर सकते हैं।</string>
+    <string name="reminders_seg_all">सब लेना</string>
+    <string name="reminders_seg_overdue">बकाया</string>
+    <string name="reminders_seg_today">आज</string>
+    <string name="reminders_seg_upcoming">आने वाले</string>
+    <string name="reminders_seg_count">%1$s · %2$d</string>
+    <string name="reminders_segment_empty">यहाँ अभी कुछ नहीं है</string>
+    <string name="reminders_summary_label">कुल लेना है</string>
+    <string name="reminders_summary_parties">%1$d लोग</string>
+    <string name="reminders_send_all">सभी भेजें</string>
+    <string name="reminders_status_overdue">%1$d दिन बकाया</string>
+    <string name="reminders_status_today">आज ड्यू</string>
+    <string name="reminders_status_tomorrow">कल ड्यू</string>
+    <string name="reminders_status_due_on">%1$s को ड्यू</string>
+    <string name="reminders_status_no_date">तारीख नहीं</string>
+    <string name="reminder_handoff_opened">आपकी समीक्षा के लिए खोला गया — उसी ऐप से भेजें।</string>
+    <string name="reminder_handoff_failed">WhatsApp या SMS नहीं खुला। नंबर जाँच कर दोबारा कोशिश करें।</string>
+    <string name="action_save_changes">बदलाव सेव करें</string>
+
+    <!-- Functional reminders (Step 7) -->
+    <string name="reminders_tab_overdue">बकाया</string>
+    <string name="reminders_tab_today">आज ड्यू</string>
+    <string name="reminders_tab_upcoming">आने वाले</string>
+    <string name="reminders_tab_done">हो गए</string>
+    <string name="reminders_week_total">इस हफ्ते ₹%1$s ड्यू</string>
+    <string name="reminder_send_whatsapp">WhatsApp</string>
+    <string name="reminder_send_sms">SMS</string>
+    <string name="reminder_trust_line">ये WhatsApp/SMS में खुलेगा, आप खुद भेजते हैं।</string>
+    <string name="reminder_set_due_date">ड्यू डेट लगाओ</string>
+    <string name="reminder_remove_due_date">रिमाइंडर हटा दो</string>
+    <string name="reminder_channel_name">भुगतान रिमाइंडर</string>
+    <string name="reminder_channel_desc">ड्यू डेट पर रिमाइंडर</string>
+    <string name="reminder_notif_title">%1$s को याद दिलाएं</string>
+    <string name="reminder_notif_body">₹%1$s बाकी है</string>
+    <string name="reminder_settled_title">हिसाब साफ़ है</string>
+    <string name="reminder_already_sent">रिमाइंडर हो गया</string>
+    <string name="reminder_message_label">मैसेज</string>
+    <string name="reminder_mark_done">हो गया करें</string>
+    <string name="reminder_due_date">ड्यू: %1$s</string>
+    <string name="reminder_no_phone">कोई फ़ोन नंबर नहीं</string>
+
+    <!-- आवाज़ से एंट्री: सेव करने से पहले उपयोगकर्ता जाँच लेता है -->
+    <string name="voice_title">आवाज़ से एंट्री</string>
+    <string name="voice_prompt">बोलो: नाम और कितना पैसा दिया/लिया</string>
+    <string name="voice_not_understood">राशि समझ नहीं आई। दोबारा बोलो या नंबर टाइप करो।</string>
+    <string name="voice_no_app">इस फ़ोन में वॉइस इनपुट नहीं है। नंबर टाइप करके एंट्री डालो।</string>
+    <string name="voice_heard">सुना: %1$s</string>
+    <string name="voice_amount_label">राशि (₹)</string>
+    <string name="voice_got">लिया / जमा</string>
+    <string name="voice_gave">दिया / उधार</string>
+    <string name="voice_pick_party">किस ग्राहक का हिसाब है?</string>
+    <string name="voice_party_name_label">पार्टी का नाम</string>
+    <string name="voice_matched_party">पुराना खाता: %1$s</string>
+    <string name="voice_new_party_hint">नया खाता बन जाएगा</string>
+    <string name="cd_nothing_to_collect">इस पक्ष से लेना कुछ नहीं है</string>
+    <string name="profile_edit_soon">संपादन · अभी नहीं</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+    <string name="settings_edit_profile">प्रोफ़ाइल संपादित करें</string>
+    <string name="settings_pin_current">पुराना PIN</string>
+    <string name="settings_pin_new">नया PIN (6 अंक)</string>
+    <string name="settings_pin_confirm">नया PIN दोबारा लिखें</string>
+    <string name="settings_pin_mismatch">PIN मेल नहीं खाते, या पुराना PIN गलत है।</string>
+    <string name="settings_pin_changed">PIN बदल गया</string>
+    <string name="settings_pin_wrong">पुराना PIN गलत है</string>
+    <string name="about_app_name">Hisaab — ऑफ़लाइन उधार खाता</string>
+    <string name="about_offline">आपका हिसाब इसी फ़ोन में रहता है। कोई क्लाउड सिंक नहीं।</string>
+    <string name="about_ads">ऐप फ्री है और विज्ञापन दिखाता है; आपको पैसे नहीं देने पड़ते।</string>
+
+    <string name="reminder_template_title">रिमाइंडर मैसेज</string>
+    <string name="reminder_template_reset">डिफ़ॉल्ट वापस करें</string>
+
+    <!-- Functional backup (Step 9) -->
+    <string name="backup_take">बैकअप लो</string>
+    <string name="backup_restore">बैकअप से वापस लाओ</string>
+    <string name="backup_last_taken">आखिरी बैकअप: %1$s</string>
+    <string name="backup_never">अभी तक बैकअप नहीं लिया</string>
+    <string name="backup_stale_warning">7 दिन से बैकअप नहीं लिया</string>
+    <string name="backup_pin_prompt">इस बैकअप वाला PIN डालो</string>
+    <string name="backup_wrong_pin">इस बैकअप का PIN गलत है</string>
+    <string name="backup_counts">%1$d कस्टमर, %2$d एंट्री मिलीं</string>
+    <string name="backup_merge">मिलाओ</string>
+    <string name="backup_replace">बदल दो</string>
+    <string name="backup_replace_warning">ये मौजूदा डेटा हटा देगा</string>
+    <string name="backup_trust_line">ये बैकअप PIN से locked है और जब तक आप खुद न भेजें सिर्फ़ फ़ोन में रहता है</string>
+    <string name="backup_auto_toggle">ऑटो-बैकअप</string>
+    <string name="backup_auto_caption">हर रोज़ रात 2 बजे, फ़ोन में ही (7 दिन)</string>
+    <string name="backup_not_a_file">ये Hisaab की backup फ़ाइल नहीं लग रही</string>
+    <string name="backup_newer_schema">ये backup ऐप के नए version से बनी है, पहले app update करो</string>
+    <string name="backup_today">आज</string>
+    <string name="backup_days_ago">%1$d दिन पहले</string>
+    <string name="backup_saved">बैकअप फ़ोन में save हो गया</string>
+    <string name="backup_restored">वापस लाना पूरा हुआ</string>
+    <string name="backup_choose_file">बैकअप फ़ाइल चुनें</string>
+    <string name="reports_shared">शेयर करने के लिए खोला</string>
+    <string name="reports_export_failed">फ़ाइल नहीं बन सकी</string>
+    <string name="reports_no_app">ये फ़ाइल शेयर करने के लिए कोई ऐप नहीं</string>
+
+    <!-- In-app update -->
+    <string name="update_title">नया वर्ज़न आ गया है</string>
+    <string name="update_version_line">v%1$s · %2$s</string>
+    <string name="update_data_safe">अपडेट के बाद आपका खाता सुरक्षित रहेगा।</string>
+    <string name="update_now">अपडेट करें</string>
+    <string name="update_later">बाद में</string>
+    <string name="update_downloading">डाउनलोड हो रहा है… %1$d%%</string>
+    <string name="update_download_failed">डाउनलोड नहीं हुआ। इंटरनेट जाँचकर फिर कोशिश करें।</string>
+    <string name="update_install_blocked">Hisaab के लिए “अज्ञात ऐप्स इंस्टॉल करें” चालू करें, फिर कोशिश करें।</string>
+    <string name="update_size_mb">%1$s MB</string>
+    <string name="update_size_kb">%1$s KB</string>
+
+</resources>
