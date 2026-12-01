@@ -164,81 +164,21 @@ fun DashboardScreen(
         val matchedParty = remember(voiceName, state.customers) {
             VoiceEntryParser.matchParty(voiceName, state.customers.map { it.name })
         }
-        val canSave = amount > 0L && voiceName.isNotBlank()
-        AlertDialog(
-            onDismissRequest = { voiceDraft = null },
-            title = { Text(stringResource(R.string.voice_title)) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(spacing.s)) {
-                    Text(stringResource(R.string.voice_heard, draft.transcript))
-                    OutlinedTextField(
-                        value = voiceAmount,
-                        onValueChange = { voiceAmount = voiceAmountInput(it) },
-                        label = { Text(stringResource(R.string.voice_amount_label)) },
-                        singleLine = true,
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(spacing.s)) {
-                        FilterChip(
-                            selected = voiceType == EntryType.GOT,
-                            onClick = { voiceType = EntryType.GOT },
-                            label = { Text(stringResource(R.string.voice_got)) },
-                        )
-                        FilterChip(
-                            selected = voiceType == EntryType.GAVE,
-                            onClick = { voiceType = EntryType.GAVE },
-                            label = { Text(stringResource(R.string.voice_gave)) },
-                        )
-                    }
-                    OutlinedTextField(
-                        value = voiceName,
-                        onValueChange = { voiceName = it },
-                        label = { Text(stringResource(R.string.voice_party_name_label)) },
-                        singleLine = true,
-                    )
-                    if (matchedParty != null) {
-                        Text(
-                            text = stringResource(R.string.voice_matched_party, matchedParty),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    } else if (voiceName.isNotBlank()) {
-                        Text(
-                            text = stringResource(R.string.voice_new_party_hint),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Text(stringResource(R.string.voice_pick_party))
-                    LazyColumn(modifier = Modifier.heightIn(max = 140.dp)) {
-                        items(state.customers, key = { it.partyId }) { customer ->
-                            TextButton(
-                                onClick = { voiceName = customer.name },
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                Text(
-                                    text = customer.name,
-                                    color = if (customer.name == matchedParty) MaterialTheme.colorScheme.primary
-                                    else MaterialTheme.colorScheme.onSurface,
-                                )
-                            }
-                        }
-                    }
-                }
+        VoiceConfirmSheet(
+            transcript = draft.transcript,
+            amountText = voiceAmount,
+            type = voiceType,
+            partyName = voiceName,
+            matchedParty = matchedParty,
+            customerNames = remember(state.customers) { state.customers.map { it.name } },
+            onAmountChange = { voiceAmount = voiceAmountInput(it) },
+            onTypeChange = { voiceType = it },
+            onPartyChange = { voiceName = it },
+            onSave = {
+                viewModel.saveVoiceEntry(voiceName, amount, voiceType)
+                voiceDraft = null
             },
-            confirmButton = {
-                TextButton(
-                    enabled = canSave,
-                    onClick = {
-                        viewModel.saveVoiceEntry(voiceName, amount, voiceType)
-                        voiceDraft = null
-                    },
-                ) { Text(stringResource(R.string.action_save)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { voiceDraft = null }) {
-                    Text(stringResource(R.string.action_cancel))
-                }
-            },
+            onDismiss = { voiceDraft = null },
         )
     }
 }
