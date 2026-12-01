@@ -1,5 +1,6 @@
 package com.hisaab.app.core.update
 
+import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -41,14 +42,22 @@ class UpdateChecker {
                 setRequestProperty("User-Agent", "Hisaab-Android")
             }
         } catch (t: Throwable) {
+            Log.w(TAG, "connect failed", t)
             return@withContext CheckOutcome.NoNetwork
         }
 
         try {
-            if (connection.responseCode !in 200..299) return@withContext CheckOutcome.NoNetwork
+            val code = connection.responseCode
+            Log.i(TAG, "GET $RELEASES_URL -> $code")
+            if (code !in 200..299) {
+                Log.w(TAG, "unexpected status $code: ${connection.errorStream?.readBytes()?.size ?: 0} bytes")
+                return@withContext CheckOutcome.NoNetwork
+            }
             val payload = connection.inputStream.bufferedReader().use { it.readText() }
             val release = json.decodeFromString<GitHubRelease>(payload)
             val remote = normalise(release.tagName)
+            // Never log the payload: it is remote content, only the fields we compare matter.
+            Log.i(TAG, "remote=$remote local=$currentVersion newer=${isNewer(remote, currentVersion)}")
             if (remote.isEmpty() || !isNewer(remote, currentVersion)) {
                 return@withContext CheckOutcome.UpToDate
             }
@@ -63,6 +72,7 @@ class UpdateChecker {
                 ),
             )
         } catch (t: Throwable) {
+            Log.w(TAG, "read failed", t)
             CheckOutcome.NoNetwork
         } finally {
             connection.disconnect()
@@ -72,6 +82,8 @@ class UpdateChecker {
     companion object {
         /** Public download repository that hosts the signed APK. */
         const val REPO = "sudhanshu918273645/hisaab-download"
+
+        private const val TAG = "HisaabUpdate"
 
         private const val RELEASES_URL = "https://api.github.com/repos/$REPO/releases/latest"
         private const val CONNECT_TIMEOUT_MS = 5_000

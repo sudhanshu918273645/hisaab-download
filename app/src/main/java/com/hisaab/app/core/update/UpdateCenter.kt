@@ -1,6 +1,7 @@
 package com.hisaab.app.core.update
 
 import android.content.Context
+import android.util.Log
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -21,6 +22,13 @@ object UpdateCenter {
 
     /** One check at a time: foreground and the Profile button must never race. */
     private val mutex = Mutex()
+
+    /**
+     * True once this process has checked. A brand new process is a real new session (the OS
+     * killed the app, or the user closed it), so it always gets a fresh look; only warm
+     * foreground returns are throttled.
+     */
+    private var checkedInThisProcess = false
 
     private val _info = MutableStateFlow<UpdateInfo?>(null)
 
@@ -45,13 +53,21 @@ object UpdateCenter {
         if (mutex.isLocked) return
         mutex.withLock {
             val prefs = UpdatePrefs(context)
-            if (!prefs.isDueForAutoCheck()) return
+            val firstInProcess = !checkedInThisProcess
+            if (!firstInProcess && !prefs.isDueForAutoCheck()) {
+                Log.i(TAG, "autoCheck: throttled, next window not open")
+                return
+            }
+            checkedInThisProcess = true
 
+            val local = installedVersion(context)
+            Log.i(TAG, "autoCheck: start, installed=$local")
             prefs.lastCheckAt = System.currentTimeMillis()
-            val outcome = checker.check(installedVersion(context))
+            val outcome = checker.check(local)
             if (outcome !is CheckOutcome.NoNetwork) {
                 prefs.lastSuccessAt = System.currentTimeMillis()
             }
+            Log.i(TAG, "autoCheck: outcome=$outcome")
             if (outcome is CheckOutcome.Available && !prefs.isSnoozed(outcome.info.version)) {
                 _info.value = outcome.info
             }
@@ -65,11 +81,15 @@ object UpdateCenter {
     suspend fun checkNow(context: Context): CheckOutcome = mutex.withLock {
         val prefs = UpdatePrefs(context)
         val now = System.currentTimeMillis()
+        val local = installedVersion(context)
+        Log.i(TAG, "checkNow: start, installed=$local")
         prefs.lastCheckAt = now
-        val outcome = checker.check(installedVersion(context))
+        val outcome = checker.check(local)
         if (outcome !is CheckOutcome.NoNetwork) {
             prefs.lastSuccessAt = now
         }
+        Log.i(TAG, "checkNow: outcome=$outcome")
+        checkedInThisProcess = true
         when (outcome) {
             is CheckOutcome.Available -> {
                 prefs.clearSnooze()
@@ -92,4 +112,6 @@ object UpdateCenter {
     }
 
     private const val FALLBACK_VERSION = "0"
+    private const val TAG = "HisaabUpdate"
 }
+
