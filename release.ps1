@@ -134,6 +134,27 @@ $uploaded = Invoke-RestMethod -Method Post `
 
 Write-Host "APK upload: $([math]::Round($uploaded.size / 1MB, 1)) MB" -ForegroundColor Green
 
+# GitHub ignores make_latest at creation time, so the release quietly stays a draft-level
+# "not latest" and no user ever sees the update. Patching after the asset is attached is the
+# only reliable moment, and it must happen before we tell the world it is live.
+Invoke-RestMethod -Method Patch "$apiBase/releases/$($release.id)" -Headers $headers `
+    -Body (@{ make_latest = "true"; draft = $false } | ConvertTo-Json) -ContentType "application/json" | Out-Null
+
+$latestTag = $null
+for ($attempt = 0; $attempt -lt 5; $attempt++) {
+    Start-Sleep -Seconds 2
+    $latest = Invoke-RestMethod "$apiBase/releases/latest" -Headers $headers
+    $latestTag = $latest.tag_name
+    if ($latestTag -eq $tag) { break }
+}
+
+if ($latestTag -ne $tag) {
+    Write-Host "WARNING: 'latest' abhi bhi $latestTag hai, $tag nahi. Users ko update nahi milega." -ForegroundColor Red
+    Write-Host "Fix: gh api -X PATCH repos/$ghRepo/releases/$($release.id) -f make_latest=true" -ForegroundColor Yellow
+} else {
+    Write-Host "Latest release: $latestTag" -ForegroundColor Green
+}
+
 # ---------- commit ----------
 Push-Location $repoRoot
 try {
