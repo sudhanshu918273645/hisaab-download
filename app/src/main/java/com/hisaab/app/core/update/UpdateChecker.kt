@@ -6,10 +6,23 @@ import kotlinx.serialization.json.Json
 import java.net.HttpURLConnection
 import java.net.URL
 
+/** What the last look at GitHub produced. */
+sealed interface CheckOutcome {
+    /** The installed build is the newest published one. */
+    data object UpToDate : CheckOutcome
+
+    /** Nothing came back: offline, timeout, or an unreadable response. */
+    data object NoNetwork : CheckOutcome
+
+    /** A higher version is published and ready to download. */
+    data class Available(val info: UpdateInfo) : CheckOutcome
+}
+
 /**
- * Reads the newest published release and reports it only when it is strictly newer
- * than the installed version. Every failure is silent: the app must never nag or
- * block on a missing network.
+ * Reads the newest published release.
+ *
+ * Every failure is reported as [CheckOutcome.NoNetwork] instead of an exception: a missing
+ * network must never crash or block the app.
  */
 class UpdateChecker {
 
@@ -18,7 +31,7 @@ class UpdateChecker {
         isLenient = true
     }
 
-    suspend fun latest(currentVersion: String): UpdateInfo? = withContext(Dispatchers.IO) {
+    suspend fun check(currentVersion: String): CheckOutcome = withContext(Dispatchers.IO) {
         val connection = try {
             (URL(RELEASES_URL).openConnection() as HttpURLConnection).apply {
                 connectTimeout = CONNECT_TIMEOUT_MS
@@ -28,25 +41,29 @@ class UpdateChecker {
                 setRequestProperty("User-Agent", "Hisaab-Android")
             }
         } catch (t: Throwable) {
-            return@withContext null
+            return@withContext CheckOutcome.NoNetwork
         }
 
         try {
-            if (connection.responseCode !in 200..299) return@withContext null
+            if (connection.responseCode !in 200..299) return@withContext CheckOutcome.NoNetwork
             val payload = connection.inputStream.bufferedReader().use { it.readText() }
             val release = json.decodeFromString<GitHubRelease>(payload)
             val remote = normalise(release.tagName)
-            if (remote.isEmpty() || !isNewer(remote, currentVersion)) return@withContext null
+            if (remote.isEmpty() || !isNewer(remote, currentVersion)) {
+                return@withContext CheckOutcome.UpToDate
+            }
             val apk = release.assets.firstOrNull { it.name.endsWith(".apk", ignoreCase = true) }
-                ?: return@withContext null
-            UpdateInfo(
-                version = remote,
-                notes = release.body.trim(),
-                apkUrl = apk.downloadUrl,
-                sizeBytes = apk.size,
+                ?: return@withContext CheckOutcome.UpToDate
+            CheckOutcome.Available(
+                UpdateInfo(
+                    version = remote,
+                    notes = release.body.trim(),
+                    apkUrl = apk.downloadUrl,
+                    sizeBytes = apk.size,
+                ),
             )
         } catch (t: Throwable) {
-            null
+            CheckOutcome.NoNetwork
         } finally {
             connection.disconnect()
         }

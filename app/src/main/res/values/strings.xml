@@ -387,5 +387,8 @@
     <string name="update_install_blocked">Allow “Install unknown apps” for Hisaab, then try again.</string>
     <string name="update_size_mb">%1$s MB</string>
     <string name="update_size_kb">%1$s KB</string>
+    <string name="settings_check_update">Check for updates</string>
+    <string name="update_latest">You are on the latest version</string>
+    <string name="update_no_network">Could not check. Check your internet.</string>
 
 </resources>

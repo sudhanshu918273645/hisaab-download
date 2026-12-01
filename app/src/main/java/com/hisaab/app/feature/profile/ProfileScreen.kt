@@ -24,6 +24,7 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -64,6 +65,8 @@ import com.hisaab.app.core.ui.theme.FieldShape
 import com.hisaab.app.core.ui.theme.FullShape
 import com.hisaab.app.core.ui.theme.Hisaab
 import com.hisaab.app.core.ui.theme.LocalHisaabSpacing
+import com.hisaab.app.core.update.CheckOutcome
+import com.hisaab.app.core.update.UpdateCenter
 import com.hisaab.app.domain.model.Shop
 import kotlinx.coroutines.launch
 
@@ -77,16 +80,36 @@ fun ProfileScreen(
     val viewModel: ProfileViewModel = hiltViewModel()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     var dialog by remember { mutableStateOf<ProfileDialog?>(null) }
+
+    val version = remember(context) { UpdateCenter.installedVersion(context) }
+    val upToDate = stringResource(R.string.update_latest)
+    val noNetwork = stringResource(R.string.update_no_network)
 
     ProfileContent(
         shop = state.shop,
         theme = state.theme,
+        version = version,
         onBackup = onBackup,
         onTheme = { dialog = ProfileDialog.THEME },
         onEdit = { dialog = ProfileDialog.EDIT },
         onPin = { dialog = ProfileDialog.PIN },
         onAbout = { dialog = ProfileDialog.ABOUT },
+        onCheckUpdate = {
+            scope.launch {
+                val message = when (UpdateCenter.checkNow(context)) {
+                    CheckOutcome.UpToDate -> upToDate
+                    CheckOutcome.NoNetwork -> noNetwork
+                    // The dialog shows the release; a toast on top would be noise.
+                    is CheckOutcome.Available -> null
+                }
+                if (message != null) {
+                    android.widget.Toast.makeText(context, message, android.widget.Toast.LENGTH_SHORT)
+                        .show()
+                }
+            }
+        },
         modifier = modifier,
     )
 
@@ -248,12 +271,14 @@ private fun ChangePinDialog(
 private fun ProfileContent(
     shop: Shop?,
     theme: String,
+    version: String,
     modifier: Modifier = Modifier,
     onBackup: () -> Unit = {},
     onTheme: () -> Unit = {},
     onEdit: () -> Unit = {},
     onPin: () -> Unit = {},
     onAbout: () -> Unit = {},
+    onCheckUpdate: () -> Unit = {},
 ) {
     val spacing = LocalHisaabSpacing.current
     val scheme = MaterialTheme.colorScheme
@@ -262,7 +287,6 @@ private fun ProfileContent(
         "dark" -> stringResource(R.string.theme_dark)
         else -> stringResource(R.string.settings_value_system)
     }
-    val version = "1.0.0"
 
     HisaabScaffold(modifier = modifier) { innerPadding ->
         LazyColumn(
@@ -304,8 +328,10 @@ private fun ProfileContent(
                 SettingsCard {
                     ProfileRow(label = stringResource(R.string.settings_backup),
                         icon = Icons.Rounded.Save, onClick = onBackup)
+                    ProfileRow(label = stringResource(R.string.settings_check_update),
+                        icon = Icons.Rounded.Refresh, value = version, onClick = onCheckUpdate)
                     ProfileRow(label = stringResource(R.string.settings_about),
-                        icon = Icons.Rounded.Info, value = version, onClick = onAbout)
+                        icon = Icons.Rounded.Info, onClick = onAbout)
                 }
             }
 
@@ -467,5 +493,6 @@ private fun ProfileScreenPreview() = HisaabPreviewSurface {
     ProfileContent(
         shop = Shop(name = "Shri Ganesh Kirana Store", ownerName = "Sudhanshu Ji", phone = "98765 43210", createdAt = 0L),
         theme = "system",
+        version = "1.0.0",
     )
 }

@@ -21,15 +21,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hisaab.app.R
 import kotlinx.coroutines.launch
 import java.util.Locale
 
 /**
- * Wraps the app with a silent update check and a single, non-blocking dialog.
+ * Wraps the app with the silent daily update check and a single, non-blocking dialog.
  *
  * Rules:
- *  - at most one automatic check per day,
+ *  - at most one automatic check per day (Profile can force one),
  *  - "Later" hides this release for three days,
  *  - a missing network never shows anything,
  *  - the user always confirms the install in the system installer.
@@ -38,30 +39,21 @@ import java.util.Locale
 fun UpdateHost(content: @Composable () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val prefs = remember { UpdatePrefs(context) }
-    val checker = remember { UpdateChecker() }
-    val currentVersion = remember(context) { installedVersion(context) }
+    val current by UpdateCenter.info.collectAsStateWithLifecycle()
 
-    var info by remember { mutableStateOf<UpdateInfo?>(null) }
     var downloading by remember { mutableStateOf(false) }
     var percent by remember { mutableStateOf(0) }
     var messageRes by remember { mutableStateOf<Int?>(null) }
 
     LaunchedEffect(Unit) {
-        val now = System.currentTimeMillis()
-        if (now - prefs.lastCheckAt < UpdatePrefs.CHECK_INTERVAL_MS) return@LaunchedEffect
-        val found = checker.latest(currentVersion)
-        prefs.lastCheckAt = System.currentTimeMillis()
-        if (found == null || prefs.isSnoozed(found.version)) return@LaunchedEffect
-        info = found
+        UpdateCenter.autoCheck(context)
     }
 
     content()
 
-    val release = info ?: return
+    val release = current ?: return
     val dismiss = {
-        prefs.snooze(release.version)
-        info = null
+        UpdateCenter.dismiss(context, release.version)
         messageRes = null
     }
 
@@ -137,7 +129,7 @@ fun UpdateHost(content: @Composable () -> Unit) {
                                 if (apk == null) {
                                     messageRes = R.string.update_download_failed
                                 } else if (UpdateInstaller.install(context, apk)) {
-                                    info = null
+                                    UpdateCenter.clear()
                                 } else {
                                     messageRes = R.string.update_install_blocked
                                 }
@@ -171,7 +163,3 @@ private fun sizeLabel(bytes: Long): String {
         )
     }
 }
-
-private fun installedVersion(context: Context): String = runCatching {
-    context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "0"
-}.getOrDefault("0")
